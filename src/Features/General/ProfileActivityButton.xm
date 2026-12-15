@@ -24,10 +24,30 @@ static BOOL sciProfileActivityEnabled(void) {
 }
 
 static UIImage *sciHeartImage(void) {
-    UIImageSymbolConfiguration *config = [UIImageSymbolConfiguration configurationWithPointSize:22.0 weight:UIImageSymbolWeightRegular];
-    UIImage *image = [UIImage systemImageNamed:@"heart" withConfiguration:config];
+    static UIImage *image;
+    static dispatch_once_t onceToken;
 
-    return [image imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+    dispatch_once(&onceToken, ^{
+        // Instagram's own heart icon (same family as the profile menu icon), from FBSharedFramework's asset catalog
+        NSString *frameworkPath = [[[NSBundle mainBundle] privateFrameworksPath] stringByAppendingPathComponent:@"FBSharedFramework.framework"];
+        NSBundle *framework = [NSBundle bundleWithPath:frameworkPath];
+
+        for (NSString *name in @[@"ig_icon_heart_pano_outline_24", @"ig_icon_heart_outline_24"]) {
+            image = [UIImage imageNamed:name inBundle:framework compatibleWithTraitCollection:nil]
+                 ?: [UIImage imageNamed:name];
+            if (image) break;
+        }
+
+        // Fallback: SF Symbol
+        if (!image) {
+            UIImageSymbolConfiguration *config = [UIImageSymbolConfiguration configurationWithPointSize:20.0 weight:UIImageSymbolWeightMedium];
+            image = [UIImage systemImageNamed:@"heart" withConfiguration:config];
+        }
+
+        image = [image imageWithRenderingMode:UIImageRenderingModeAlwaysTemplate];
+    });
+
+    return image;
 }
 
 static BOOL sciIsThreadsAction(SEL action) {
