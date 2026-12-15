@@ -57,7 +57,7 @@ then
 
     echo -e '\033[1m\033[32mBuilding SCInsta tweak for sideloading (as IPA)\033[0m'
 
-    make $MAKEARGS
+    make $MAKEARGS SYSROOT=$THEOS/sdks/iPhoneOS16.5.sdk
 
     # Only build libs (for future use in dev build mode)
     if [ "$2" == "--buildonly" ];

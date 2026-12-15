@@ -1,4 +1,4 @@
-TARGET := iphone:clang:16.2
+TARGET := iphone:clang:latest
 INSTALL_TARGET_PROCESSES = Instagram
 ARCHS = arm64
 

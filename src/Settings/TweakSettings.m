@@ -18,12 +18,6 @@
         @{
             @"header": @"",
             @"rows": @[
-                [SCISetting linkCellWithTitle:@"Donate" subtitle:@"Consider donating to support this tweak's development!" icon:[SCISymbol symbolWithName:@"heart.circle.fill" color:[UIColor systemPinkColor] size:20.0] url:@"https://ko-fi.com/SoCuul"]
-            ]
-        },
-        @{
-            @"header": @"",
-            @"rows": @[
                 [SCISetting navigationCellWithTitle:@"General"
                                            subtitle:@""
                                                icon:[SCISymbol symbolWithName:@"gear"]
@@ -163,6 +157,12 @@
                                                 [SCISetting switchCellWithTitle:@"Hide reels tab" subtitle:@"Hides the reels tab on the bottom navigation bar" defaultsKey:@"hide_reels_tab" requiresRestart:YES],
                                                 [SCISetting switchCellWithTitle:@"Hide create tab" subtitle:@"Hides the create tab on the bottom navigation bar" defaultsKey:@"hide_create_tab" requiresRestart:YES]
                                             ]
+                                        },
+                                        @{
+                                            @"header": @"Profile",
+                                            @"rows": @[
+                                                [SCISetting switchCellWithTitle:@"Notifications button on profile" subtitle:@"Replaces the Threads button at the top of your profile with a heart that opens notifications and follow requests" defaultsKey:@"profile_activity_button" requiresRestart:YES]
+                                            ]
                                         }]
                 ],
                 [SCISetting navigationCellWithTitle:@"Confirm actions"
@@ -270,12 +270,9 @@
             ]
         },
         @{
-            @"header": @"Credits",
-            @"rows": @[
-                [SCISetting linkCellWithTitle:@"Developer" subtitle:@"SoCuul" imageUrl:@"https://i.imgur.com/c9CbytZ.png" url:@"https://socuul.dev"],
-                [SCISetting linkCellWithTitle:@"View Repo" subtitle:@"View the tweak's source code on GitHub" imageUrl:@"https://i.imgur.com/BBUNzeP.png" url:@"https://github.com/SoCuul/SCInsta"]
-            ],
-            @"footer": [NSString stringWithFormat:@"SCInsta %@\n\nInstagram v%@", SCIVersionString, [SCIUtils IGVersionString]]
+            @"header": @"",
+            @"rows": @[],
+            @"footer": [NSString stringWithFormat:@"Instagram v%@ (running gabriel tweaks)", [SCIUtils IGVersionString]]
         }
     ];
 }
